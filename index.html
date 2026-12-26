@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kòntica — Facturació i Impostos AEAT 100% al teu ordinador (0 €/mes)</title>
+  <meta name="description" content="Importa tot el teu històric i PDFs de Cuéntica en 3 minuts. Factures, OCR de tiquets, conciliació bancària i models oficials d'Hisenda (303, 130, 349, 390) 100% en privat al teu Mac o Windows." />
+
+  <!-- Open Graph / WhatsApp / Telegram / iMessage Rich Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wilio-cloud.github.io/kontica-releases/" />
+  <meta property="og:title" content="Kòntica — La teva gestoria rebel, 100% local i a 0 €/mes" />
+  <meta property="og:description" content="Porta totes les teves factures i PDFs de Cuéntica en 1 clic. Models oficials AEAT clavats al cèntim (0,00 € diff), sense quotes mensuals i sense pujar les teves dades enlloc." />
+  <meta property="og:image" content="https://wilio-cloud.github.io/kontica-releases/og-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0F1115" />
+
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #0E1014;
+      --bg-surface: #15181E;
+      --bg-card: #1A1E26;
+      --bg-paper: #F6F4EF;
+      --ink-light: #F5F3EE;
+      --ink-muted: #9BA3B0;
+      --ink-dim: #68707E;
+      --rule-dark: rgba(255, 255, 255, 0.10);
+      --rule-strong: rgba(255, 255, 255, 0.18);
+      --crimson: #D93829;
+      --crimson-hover: #EE4636;
+      --gold: #E8B84B;
+      --ok: #3FB950;
+      --ok-soft: rgba(63, 185, 80, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-obsidian);
+      color: var(--ink-light);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Ambient subtle studio glow */
+    .hero-glow {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--rule-dark);
+      background:
+        radial-gradient(640px circle at 50% 110px, rgba(217, 56, 41, 0.13), transparent 70%),
+        radial-gradient(900px circle at 80% 0%, rgba(232, 184, 75, 0.06), transparent 65%),
+        var(--bg-obsidian);
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule-dark);
+      gap: 12px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-row img {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--rule-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-name {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--rule-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink-muted);
+    }
+
+    .pill--ok {
+      color: #7EE787;
+      background: var(--ok-soft);
+      border-color: rgba(63, 185, 80, 0.35);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(32px, 4.6vw, 50px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 span {
+      color: var(--crimson);
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--ink-muted);
+      max-width: 580px;
+    }
+
+    /* OS Download Cards */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .dl-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--rule-strong);
+      text-decoration: none;
+      color: var(--ink-light);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .dl-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.36);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .dl-card.is-recommended {
+      background: linear-gradient(180deg, rgba(217, 56, 41, 0.16) 0%, var(--bg-card) 100%);
+      border-color: rgba(217, 56, 41, 0.65);
+      box-shadow: 0 10px 28px rgba(217, 56, 41, 0.15);
+    }
+
+    .dl-os-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dl-os-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .dl-os-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .dl-btn-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-light);
+    }
+
+    .dl-card.is-recommended .dl-btn-bar {
+      background: var(--crimson);
+      border-color: var(--crimson-hover);
+      color: #fff;
+    }
+
+    .dl-card.is-recommended:hover .dl-btn-bar {
+      background: var(--crimson-hover);
+    }
+
+    /* Sculpted Icon Showcase */
+    .emblem-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .emblem-img {
+      width: min(300px, 72vw);
+      height: auto;
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.72));
+      transition: transform 0.25s ease;
+    }
+
+    .emblem-img:hover {
+      transform: scale(1.025);
+    }
+
+    .privacy-strip {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .privacy-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections */
+    .section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .section-head {
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      margin: 4px 0 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step-box {
+      padding: 22px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--rule-dark);
+    }
+
+    .step-num {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(217, 56, 41, 0.16);
+      color: #FF897D;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .step-box h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .step-box p, .step-box li {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .step-box ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* Feature ledger grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--rule-dark);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--rule-dark);
+      gap: 1px;
+    }
+
+    .feat-cell {
+      background: var(--bg-surface);
+      padding: 20px 22px;
+    }
+
+    .feat-cell h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-light);
+    }
+
+    .feat-cell p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* First-open OS tips */
+    .os-tips {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tip-card {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--rule-dark);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .tip-card strong {
+      color: var(--ink-light);
+    }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #E6EDF3;
+    }
+
+    footer {
+      padding: 32px 0 44px;
+      font-size: 12.5px;
+      color: var(--ink-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 36px 0 44px;
+        gap: 28px;
+      }
+      .emblem-stage {
+        order: -1;
+      }
+      .emblem-img {
+        width: 190px;
+      }
+      .dl-grid, .steps-grid, .feat-grid, .os-tips {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-glow">
+    <div class="wrap">
+      <header class="topbar">
+        <a href="./" class="brand-row">
+          <img src="./apple-touch-icon.png" alt="Kòntica" />
+          <span class="brand-name">Kòntica</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="live-ver-pill" class="pill mono">v3.0.0</span>
+          <span class="pill pill--ok">● 100% Local · 0 €/mes</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <div class="kicker mono">Facturació · Despeses OCR · Impostos AEAT</div>
+          <h1>La teva comptabilitat d'autònom, <span>fora de les quotes mensuals</span>.</h1>
+          <p class="hero-lead">
+            <strong>Kòntica</strong> funciona 100% dins del teu propi ordinador. Importa totes les teves factures, despeses i PDFs de Cuéntica en 3 minuts, comprova <strong>0,00 € de diferència</strong> als fitxers d'Hisenda i no paguis mai més cap subscripció.
+          </p>
+
+          <div class="dl-grid">
+            <a id="card-mac" href="https://github.com/wilio-cloud/kontica-releases/releases/latest/download/Kontica-macOS.zip" class="dl-card is-recommended">
+              <div>
+                <div class="dl-os-head">
+                  <span class="dl-os-title"> macOS</span>
+                  <span id="badge-mac" class="pill mono" style="font-size:10.5px;">Apple Silicon</span>
+                </div>
+                <div class="dl-os-sub">Finestra nativa <code>Kòntica.app</code> · OCR Apple Vision</div>
+              </div>
+              <div class="dl-btn-bar">⬇ Descarregar per a Mac (.zip)</div>
+            </a>
+
+            <a id="card-win" href="https://github.com/wilio-cloud/kontica-releases/releases/latest/download/Kontica-Windows.zip" class="dl-card">
+              <div>
+                <div class="dl-os-head">
+                  <span class="dl-os-title">⊞ Windows 10 / 11</span>
+                  <span id="badge-win" class="pill mono" style="font-size:10.5px;">64-bit</span>
+                </div>
+                <div class="dl-os-sub">Executable directe <code>Kontica.exe</code> · Sense instal·lar res</div>
+              </div>
+              <div class="dl-btn-bar">⬇ Descarregar per a Windows (.zip)</div>
+            </a>
+          </div>
+
+          <div class="privacy-strip">
+            <span>✓ <strong>Zero núvol extern:</strong> les dades viuen només al teu disc</span>
+            <span>✓ <strong>Auto-actualitzable</strong> en 1 clic (SHA-256)</span>
+            <span>✓ <strong>Mòbil Wi-Fi</strong> amb QR i PIN</span>
+          </div>
+        </div>
+
+        <div class="emblem-stage">
+          <img src="./icon-macos.png" alt="Logo oficial de Kòntica" class="emblem-img" />
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <!-- COM FUNCIONA EN 3 PASSOS -->
+    <section class="section">
+      <div class="section-head">
+        <div class="kicker mono" style="margin-bottom:4px;">Migració Guiada</div>
+        <h2>De Cuéntica al teu ordinador en 3 passos</h2>
+        <p>Pensat perquè qualsevol autònom de qualsevol sector ho tingui llest sense tocar cap terminal.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-box">
+          <span class="step-num mono">PAS 01</span>
+          <h3>Obre Kòntica amb doble clic</h3>
+          <p>Descomprimeix el <code>.zip</code> i posa <strong>Kòntica.app</strong> a Aplicacions (Mac) o <strong>Kontica.exe</strong> a l'Escriptori (Windows). S'obrirà directament l'Assistent de Benvinguda.</p>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num mono">PAS 02</span>
+          <h3>Enganxa la clau d'API de Cuéntica</h3>
+          <p>A Cuéntica ves a <em>Configuración → API / Integraciones</em>, copia el teu <code>X-AUTH-TOKEN</code> i enganxa'l. Kòntica baixarà totes les factures, despeses, tercers i <strong>tots els PDFs originals</strong> en mode lectura.</p>
+        </div>
+
+        <div class="step-box">
+          <span class="step-num mono">PAS 03</span>
+          <h3>Verifica 0,00 € de diferència</h3>
+          <p>Puja l'últim fitxer <code>.303</code> o <code>.130</code> de Cuéntica al <strong>Comparador Oficial BOE</strong> integrat per comprovar que totes les caselles quadren al cèntim i fes un backup <code>.zip</code> al teu núvol.</p>
+        </div>
+      </div>
+
+      <div class="os-tips">
+        <div class="tip-card">
+          <strong>Nota del primer dia a Mac:</strong> com que és una eina privada fora de l'App Store, el <em>primer cop</em> fes <strong>clic dret (Control + clic) → Obrir</strong> sobre <code>Kòntica.app</code> (o <em>Configuració del Sistema → Privadesa i seguretat → Obrir igualment</em>). A partir del segon cop s'obre amb un clic normal des del Dock.
+        </div>
+        <div class="tip-card">
+          <strong>Nota del primer dia a Windows:</strong> si Windows SmartScreen mostra una finestra blava la primera vegada que obres <code>Kontica.exe</code>, clica <strong>Més informació → Executar de totes maneres</strong>.
+        </div>
+      </div>
+    </section>
+
+    <!-- TOT EL QUE INCLOU -->
+    <section class="section" style="border-bottom:0;">
+      <div class="section-head">
+        <div class="kicker mono" style="margin-bottom:4px;">Paritat Completa</div>
+        <h2>Tot el que necessites cada trimestre i a final d'any</h2>
+        <p>Adaptat a qualsevol epígraf IAE (empresarial, professional o artístic) i amb retenció del 15%, 7% o 0%.</p>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-cell">
+          <h4>Factures PDF, Pressupostos i Facturae</h4>
+          <p>Emet factures en català, castellà o anglès, factures rectificatives, plantilles mensuals automàtiques i XML Facturae 3.2.2 amb cadena SHA-256 Veri*factu.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>Lector OCR de Factures i Tiquets</h4>
+          <p>Arrossega PDFs o fes fotos als tiquets des del mòbil (via Wi-Fi QR + PIN de 4 dígits): extreu imports, converteix divises amb tipus oficials del BCE i aprèn de cada proveïdor.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>Models AEAT i Llibres Excel Oficials</h4>
+          <p>Exporta els fitxers oficials per a la Seu Electrònica d'Hisenda (Models 303, 130, 349, 390), càlcul de 111/115, resum de Renda 100 i Llibres Excel <code>HAC/773/2019</code>.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>Conciliació Bancària (0 €)</h4>
+          <p>Importa l'extracte CSV o Norma 43 del teu banc (Sabadell, Revolut, Santander, CaixaBank...) per detectar a l'instant si et falta comptabilitzar cap factura.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>Còpia Completa en 1 Clic (.zip)</h4>
+          <p>Baixa quan vulguis un únic <code>.zip</code> amb la base de dades i tots els PDFs, o configura una carpeta del teu iCloud Drive, Google Drive, OneDrive o Dropbox.</p>
+        </div>
+        <div class="feat-cell">
+          <h4>Botó d'Actualització Automàtica</h4>
+          <p>Quan surt una millora fiscal nova, el botó <em>Actualitzar</em> de l'app verifica la signatura SHA-256, actualitza el programa i es reinicia sol sense tocar les teves dades.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><strong>Kòntica</strong> · Eina local-first per a autònoms · Cap dada surt mai del teu ordinador.</div>
+      <div class="mono">
+        <span id="sha-footer">SHA-256 verificat</span> ·
+        <a href="https://github.com/wilio-cloud/kontica-releases/releases/latest" target="_blank" rel="noopener">Veure Releases i Checksums ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Auto-detectar Windows vs Mac per destacar el botó principal de l'usuari
+      const ua = (navigator.userAgent || navigator.platform || '').toLowerCase();
+      const cardMac = document.getElementById('card-mac');
+      const cardWin = document.getElementById('card-win');
+      if (ua.includes('win')) {
+        cardMac.classList.remove('is-recommended');
+        cardWin.classList.add('is-recommended');
+      }
+
+      // 2. Mostrar versió en viu des de GitHub Releases API
+      fetch('https://api.github.com/repos/wilio-cloud/kontica-releases/releases/latest')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rel) => {
+          if (!rel || !rel.tag_name) return;
+          const pill = document.getElementById('live-ver-pill');
+          if (pill) pill.textContent = rel.tag_name;
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>
