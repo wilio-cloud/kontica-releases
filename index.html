@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kòntica — Facturació i Impostos AEAT 100% al teu ordinador (0 €/mes)</title>
-  <meta name="description" content="Importa tot el teu històric i PDFs de Cuéntica en 3 minuts. Factures, OCR de tiquets, conciliació bancària i models oficials d'Hisenda (303, 130, 349, 390) 100% en privat al teu Mac o Windows." />
+  <meta name="description" content="Importa tot el teu històric i PDFs de Cuéntica en 3 minuts. Factures, OCR de tiquets, conciliació bancària i models oficials d'Hisenda (303, 130, 349, 390) 100% en privat al teu Mac, Windows o Linux." />
 
   <!-- Open Graph / WhatsApp / Telegram / iMessage Rich Preview -->
   <meta property="og:type" content="website" />
@@ -168,8 +168,8 @@
     /* OS Download Cards */
     .dl-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .dl-card {
@@ -377,8 +377,8 @@
     .os-tips {
       margin-top: 20px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .tip-card {
@@ -449,7 +449,7 @@
           <span class="brand-name">Kòntica</span>
         </a>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span id="live-ver-pill" class="pill mono">v3.0.0</span>
+          <span id="live-ver-pill" class="pill mono">v3.2.0</span>
           <span class="pill pill--ok">● 100% Local · 0 €/mes</span>
         </div>
       </header>
@@ -471,18 +471,29 @@
                 </div>
                 <div class="dl-os-sub">Finestra nativa <code>Kòntica.app</code> · OCR Apple Vision</div>
               </div>
-              <div class="dl-btn-bar">⬇ Descarregar per a Mac (.zip)</div>
+              <div class="dl-btn-bar">⬇ macOS (.zip)</div>
             </a>
 
             <a id="card-win" href="https://github.com/wilio-cloud/kontica-releases/releases/latest/download/Kontica-Windows.zip" class="dl-card">
               <div>
                 <div class="dl-os-head">
-                  <span class="dl-os-title">⊞ Windows 10 / 11</span>
+                  <span class="dl-os-title">⊞ Windows</span>
                   <span id="badge-win" class="pill mono" style="font-size:10.5px;">64-bit</span>
                 </div>
                 <div class="dl-os-sub">Executable directe <code>Kontica.exe</code> · Sense instal·lar res</div>
               </div>
-              <div class="dl-btn-bar">⬇ Descarregar per a Windows (.zip)</div>
+              <div class="dl-btn-bar">⬇ Windows (.zip)</div>
+            </a>
+
+            <a id="card-linux" href="https://github.com/wilio-cloud/kontica-releases/releases/latest/download/Kontica-Linux.tar.gz" class="dl-card">
+              <div>
+                <div class="dl-os-head">
+                  <span class="dl-os-title">🐧 Linux</span>
+                  <span id="badge-linux" class="pill mono" style="font-size:10.5px;">x86_64</span>
+                </div>
+                <div class="dl-os-sub">Binari natiu <code>Kontica</code> · Ubuntu / Debian / Mint / TUXEDO</div>
+              </div>
+              <div class="dl-btn-bar">⬇ Linux (.tar.gz)</div>
             </a>
           </div>
 
@@ -513,7 +524,7 @@
         <div class="step-box">
           <span class="step-num mono">PAS 01</span>
           <h3>Obre Kòntica amb doble clic</h3>
-          <p>Descomprimeix el <code>.zip</code> i posa <strong>Kòntica.app</strong> a Aplicacions (Mac) o <strong>Kontica.exe</strong> a l'Escriptori (Windows). S'obrirà directament l'Assistent de Benvinguda.</p>
+          <p>Posa <strong>Kòntica.app</strong> a Aplicacions (Mac), obre <strong>Kontica.exe</strong> (Windows) o executa <code>./install-linux.sh</code> (Linux). S'obrirà directament l'Assistent de Benvinguda.</p>
         </div>
 
         <div class="step-box">
@@ -535,6 +546,9 @@
         </div>
         <div class="tip-card">
           <strong>Nota del primer dia a Windows:</strong> si Windows SmartScreen mostra una finestra blava la primera vegada que obres <code>Kontica.exe</code>, clica <strong>Més informació → Executar de totes maneres</strong>.
+        </div>
+        <div class="tip-card">
+          <strong>Nota del primer dia a Linux:</strong> descomprimeix <code>Kontica-Linux.tar.gz</code> i executa <code>./install-linux.sh</code> (no cal <code>sudo</code>: instal·la l'app a <code>~/.local/bin/kontica</code> i crea la icona al menú d'escriptori KDE / GNOME).
         </div>
       </div>
     </section>
@@ -586,13 +600,17 @@
 
   <script>
     (function () {
-      // 1. Auto-detectar Windows vs Mac per destacar el botó principal de l'usuari
+      // 1. Auto-detectar Mac, Windows o Linux per destacar el botó principal de l'usuari
       const ua = (navigator.userAgent || navigator.platform || '').toLowerCase();
       const cardMac = document.getElementById('card-mac');
       const cardWin = document.getElementById('card-win');
+      const cardLinux = document.getElementById('card-linux');
       if (ua.includes('win')) {
         cardMac.classList.remove('is-recommended');
         cardWin.classList.add('is-recommended');
+      } else if (ua.includes('linux') && !ua.includes('android')) {
+        cardMac.classList.remove('is-recommended');
+        if (cardLinux) cardLinux.classList.add('is-recommended');
       }
 
       // 2. Mostrar versió en viu des de GitHub Releases API
